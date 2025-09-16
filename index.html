@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Multi-step Form — Desktop</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="desk-canvas">
+    <aside class="desk-sidebar">
+      <ol class="desk-steps">
+        <li class="desk-step active">
+          <span class="circle">1</span>
+          <span class="meta"><small>Step 1</small><strong>Your Info</strong></span>
+        </li>
+        <li class="desk-step">
+          <span class="circle">2</span>
+          <span class="meta"><small>Step 2</small><strong>Select Plan</strong></span>
+        </li>
+        <li class="desk-step">
+          <span class="circle">3</span>
+          <span class="meta"><small>Step 3</small><strong>Add-ons</strong></span>
+        </li>
+        <li class="desk-step">
+          <span class="circle">4</span>
+          <span class="meta"><small>Step 4</small><strong>Summary</strong></span>
+        </li>
+      </ol>
+      <!-- optional: replace with the challenge SVGs -->
+      <div class="sidebar-art"></div>
+    </aside>
+
+    <section class="desk-card">
+      <form id="form" novalidate>
+        <!-- WRAPPER ADDED (opens) -->
+        <div class="step-wrap" data-form-shell>
+        <!-- STEP 1 -->
+        <section class="step-panel active" data-step="1">
+          <h1>Personal info</h1> 
+          <p class="sub">Please provide your name, email address, and phone number.</p>
+
+          <div class="field">
+            <label class="row">
+              <span>Name</span>
+              <span class="err"></span>
+            </label>
+            <input id="name" type="text" placeholder="e.g. Deepthi " required>
+          </div>
+
+          <div class="field">
+            <label class="row">
+              <span>Email Address</span>
+              <span class="err"></span>
+            </label>
+            <input id="email" type="email" placeholder="e.g. deepthi@gmail.com" required>
+          </div>
+
+          <div class="field">
+            <label class="row">
+              <span>Phone Number</span>
+              <span class="err"></span>
+            </label>
+            <input id="phone" type="tel" placeholder="e.g. +91 7799989988 " required>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step-panel" data-step="2">
+          <h1>Select your plan</h1>
+          <p class="sub">You have the option of monthly or yearly billing.</p>
+
+          <div class="plans" role="radiogroup" aria-label="Plans">
+            <label class="plan">
+              <input type="radio" name="plan" value="Arcade" data-month="9" data-year="90" required>
+              <div class="ui">
+                <div class="icon">🕹</div>
+                <div>
+                  <strong>Arcade</strong>
+                  <span class="price">$9/mo</span>
+                  <span class="promo">2 months free</span>
+                </div>
+              </div>
+            </label>
+
+            <label class="plan">
+              <input type="radio" name="plan" value="Advanced" data-month="12" data-year="120">
+              <div class="ui">
+                <div class="icon">🎮</div>
+                <div>
+                  <strong>Advanced</strong>
+                  <span class="price">$12/mo</span>
+                  <span class="promo">2 months free</span>
+                </div>
+              </div>
+            </label>
+
+            <label class="plan">
+              <input type="radio" name="plan" value="Pro" data-month="15" data-year="150">
+              <div class="ui">
+                <div class="icon">🧠</div>
+                <div>
+                  <strong>Pro</strong>
+                  <span class="price">$15/mo</span>
+                  <span class="promo">2 months free</span>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <div class="toggle">
+            <span class="label">Monthly</span>
+            <label class="switch">
+              <input id="bill" type="checkbox">
+              <span class="sl"></span>
+            </label>
+            <span class="label">Yearly</span>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="step-panel" data-step="3">
+          <h1>Pick add-ons</h1>
+          <p class="sub">Add-ons help enhance your gaming experience.</p>
+
+          <label class="addon">
+            <input type="checkbox" data-key="Online service" data-month="1" data-year="10">
+            <div class="ui">
+              <div>
+                <strong>Online service</strong>
+                <span>Access to multiplayer games</span>
+              </div>
+              <span class="cost">+$1/mo</span>
+            </div>
+          </label>
+
+          <label class="addon">
+            <input type="checkbox" data-key="Larger storage" data-month="2" data-year="20">
+            <div class="ui">
+              <div>
+                <strong>Larger storage</strong>
+                <span>Extra 1TB of cloud save</span>
+              </div>
+              <span class="cost">+$2/mo</span>
+            </div>
+          </label>
+
+          <label class="addon">
+            <input type="checkbox" data-key="Customizable profile" data-month="2" data-year="20">
+            <div class="ui">
+              <div>
+                <strong>Customizable Profile</strong>
+                <span>Custom theme on your profile</span>
+              </div>
+              <span class="cost">+$2/mo</span>
+            </div>
+          </label>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="step-panel" data-step="4">
+          <h1>Finishing up</h1>
+          <p class="sub">Double-check everything looks OK before confirming.</p>
+
+          <div class="summary">
+            <div class="top">
+              <div>
+                <strong id="sum-plan">Arcade (Monthly)</strong>
+                <button type="button" id="change" class="link">Change</button>
+              </div>
+              <strong id="sum-plan-price">$9/mo</strong>
+            </div>
+            <div id="sum-adds" class="adds"></div>
+          </div>
+
+          <div class="total">
+            <span>Total (per <span id="sum-period">month</span>)</span>
+            <strong id="sum-total">+$9/mo</strong>
+          </div>
+        </section>
+
+        <!-- STEP 5 -->
+        <section class="step-panel" data-step="5" aria-live="polite">
+          <div class="thanks">
+            <div class="tick">✅</div>
+            <h1>Thank you!</h1>
+            <p>Thanks for confirming your subscription! We hope you have fun using our platform. If you ever need support, please email us.</p>
+          </div>
+        </section>
+        <!-- WRAPPER ADDED (closes) -->
+        </div>
+
+        <!-- NAV -->
+        <div class="nav">
+          <button type="button" id="back" class="back-link">Go Back</button>
+          <div class="right">
+            <button type="button" id="next" class="btn next">Next Step</button>
+            <button type="submit" id="confirm" class="btn confirm">Confirm</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
